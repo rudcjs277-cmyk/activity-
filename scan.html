@@ -9,15 +9,23 @@
         .card { background: white; padding: 25px 20px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); width: 100%; max-width: 440px; box-sizing: border-box; }
         h1 { font-size: 20px; margin: 0 0 15px 0; text-align: center; }
         .badge-done { background: #dcfce7; color: #15803d; padding: 10px; border-radius: 10px; font-size: 14px; font-weight: 700; text-align: center; margin-bottom: 15px; display: none; }
-        .section-title { font-size: 13px; font-weight: 700; color: #475569; margin: 15px 0 8px 0; }
+        .section-title { font-size: 13px; font-weight: 700; color: #475569; margin: 16px 0 8px 0; }
         .doc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .doc-item { display: flex; align-items: center; gap: 8px; background: #f8fafc; padding: 10px; border-radius: 10px; border: 1px solid #e2e8f0; font-size: 13px; font-weight: 600; cursor: pointer; }
-        .doc-item input { width: 18px; height: 18px; accent-color: #16a34a; margin: 0; }
-        input[type="text"], input[type="password"], textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; box-sizing: border-box; font-family: inherit; background: #f8fafc; }
+        .doc-item input { width: 18px; height: 18px; accent-color: #16a34a; margin: 0; flex-shrink: 0; }
+        .month-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+        .month-item { display: flex; align-items: center; justify-content: space-between; background: #fffbeb; padding: 9px 12px; border-radius: 10px; border: 1px solid #fde68a; font-size: 13px; font-weight: 600; }
+        .month-item label { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
+        .month-item input { width: 18px; height: 18px; accent-color: #16a34a; margin: 0; }
+        .month-item.checked { background: #f0fdf4; border-color: #bbf7d0; color: #15803d; text-decoration: line-through; }
+        .del-item-btn { background: none; border: none; color: #94a3b8; font-size: 16px; cursor: pointer; padding: 0 4px; }
+        .add-row { display: flex; gap: 6px; }
+        .add-row input { flex: 1; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; background: #f8fafc; }
+        .add-row button { padding: 0 14px; background: #334155; color: white; border: none; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        input[type="password"], textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; box-sizing: border-box; font-family: inherit; background: #f8fafc; }
         textarea { height: 90px; resize: vertical; }
         .preset-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
         .preset-btn { background: #ecfdf5; color: #15803d; border: 1px solid #bbf7d0; padding: 6px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; }
-        .preset-btn:active { background: #dcfce7; }
         .btn-main { width: 100%; padding: 15px; background: #16a34a; color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 15px; }
         .btn-sub { width: 100%; padding: 11px; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 8px; display: none; }
         #loading { text-align: center; color: #16a34a; font-weight: 700; padding: 30px 0; }
@@ -46,8 +54,12 @@
         <div class="section-title">✅ 필수 서류 제출 현황 (터치하여 수정)</div>
         <div class="doc-grid" id="docGrid"></div>
 
-        <div class="section-title">📌 당월 필요 서류</div>
-        <input type="text" id="monthDocInput" placeholder="당월 필요 서류 입력">
+        <div class="section-title">📌 당월 필요 서류 (일정표 누락 등 체크 및 추가)</div>
+        <div class="month-list" id="monthDocList"></div>
+        <div class="add-row">
+            <input type="text" id="newMonthDocInput" placeholder="추가 필요 서류 입력 (예: 11월 일정표)">
+            <button type="button" onclick="addMonthDocItem()">+ 추가</button>
+        </div>
 
         <div class="section-title">💬 안내 및 특이사항</div>
         <div class="preset-wrap" id="presetWrap"></div>
@@ -63,7 +75,7 @@
     const urlParams = new URLSearchParams(window.location.search);
     const id = urlParams.get('id');
     let activePin = "";
-    let hasAttendedToday = false;
+    let monthDocsState = [];
 
     window.onload = function() {
         if (!id) { document.getElementById('loading').innerText = "잘못된 QR코드입니다."; return; }
@@ -84,6 +96,49 @@
         loadInfo(pin);
     }
 
+    function parseMonthDocs(rawStr) {
+        if (!rawStr || rawStr.trim() === "" || rawStr.trim() === "없음") return [];
+        return rawStr.split(/[,\n]+/).map(s => s.trim()).filter(Boolean).map(item => {
+            if (item.startsWith("[완료]")) return { text: item.replace(/^\[완료\]\s*/, ""), done: true };
+            return { text: item, done: false };
+        });
+    }
+
+    function renderMonthDocs() {
+        const list = document.getElementById('monthDocList');
+        list.innerHTML = "";
+        if (monthDocsState.length === 0) {
+            list.innerHTML = `<div style="font-size:12px; color:#94a3b8; padding:6px 2px;">등록된 당월 필요 서류가 없습니다.</div>`;
+            return;
+        }
+        monthDocsState.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = `month-item ${item.done ? 'checked' : ''}`;
+            div.innerHTML = `
+                <label>
+                    <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleMonthDoc(${idx})">
+                    <span>${item.text}</span>
+                </label>
+                <button type="button" class="del-item-btn" onclick="removeMonthDoc(${idx})">×</button>`;
+            list.appendChild(div);
+        });
+    }
+
+    function toggleMonthDoc(idx) { monthDocsState[idx].done = !monthDocsState[idx].done; renderMonthDocs(); }
+    function removeMonthDoc(idx) { monthDocsState.splice(idx, 1); renderMonthDocs(); }
+    function addMonthDocItem() {
+        const input = document.getElementById('newMonthDocInput');
+        const val = input.value.trim();
+        if (!val) return;
+        monthDocsState.push({ text: val, done: false });
+        input.value = "";
+        renderMonthDocs();
+    }
+
+    function serializeMonthDocs() {
+        return monthDocsState.map(item => item.done ? `[완료] ${item.text}` : item.text).join(", ");
+    }
+
     function loadInfo(pin) {
         fetch(`${API_URL}?action=loadScan&id=${encodeURIComponent(id)}&authType=pin&authCode=${encodeURIComponent(pin)}`)
             .then(res => res.json())
@@ -93,43 +148,38 @@
                     localStorage.setItem('milal_staff_pin', pin);
                     document.getElementById('mainArea').style.display = 'block';
                     document.getElementById('empName').innerText = `${data.name} 활동지원사`;
-                    document.getElementById('monthDocInput').value = data.monthDoc || "";
                     document.getElementById('inquiryInput').value = data.inquiry || "";
 
-                    // 당일 출근 여부에 따른 버튼 모드 전환
+                    monthDocsState = parseMonthDocs(data.monthDoc);
+                    renderMonthDocs();
+
                     const badge = document.getElementById('todayBadge');
                     const pBtn = document.getElementById('primaryBtn');
                     const eBtn = document.getElementById('extraAttendBtn');
                     if (data.todayAttendance) {
-                        hasAttendedToday = true;
                         badge.style.display = 'block';
                         badge.innerText = `✓ 오늘 ${data.todayAttendance} 출근 완료`;
                         pBtn.innerText = "💾 서류·안내사항만 수정 저장";
                         pBtn.onclick = () => saveData(false);
                         eBtn.style.display = 'block';
                     } else {
-                        hasAttendedToday = false;
                         badge.style.display = 'none';
                         pBtn.innerText = "✓ 출근 기록 및 내용 저장";
                         pBtn.onclick = () => saveData(true);
                         eBtn.style.display = 'none';
                     }
 
-                    // 필수서류 체크박스 렌더링
                     const grid = document.getElementById('docGrid');
                     grid.innerHTML = "";
                     (data.docs || []).forEach((d, idx) => {
                         grid.innerHTML += `<label class="doc-item"><input type="checkbox" class="doc-chk" data-idx="${idx}" ${d.status ? 'checked' : ''}><span>${d.name}</span></label>`;
                     });
 
-                    // 원터치 문구 버튼 렌더링
                     const pWrap = document.getElementById('presetWrap');
                     pWrap.innerHTML = "";
                     (data.presets || []).forEach(txt => {
                         const btn = document.createElement('button');
-                        btn.className = 'preset-btn';
-                        btn.type = 'button';
-                        btn.innerText = `+ ${txt}`;
+                        btn.className = 'preset-btn'; btn.type = 'button'; btn.innerText = `+ ${txt}`;
                         btn.onclick = () => appendPreset(txt);
                         pWrap.appendChild(btn);
                     });
@@ -157,7 +207,7 @@
 
     function saveData(recordAttendance) {
         const chks = Array.from(document.querySelectorAll('.doc-chk')).map(c => c.checked ? "1" : "0").join(",");
-        const monthDoc = document.getElementById('monthDocInput').value.trim();
+        const monthDoc = serializeMonthDocs();
         const inquiry = document.getElementById('inquiryInput').value.trim();
 
         document.getElementById('mainArea').style.display = 'none';
@@ -170,7 +220,7 @@
             .then(data => {
                 if (data.success) {
                     alert(data.recorded ? `✓ 출근 기록(${data.time}) 및 내용이 저장되었습니다!` : "✓ 서류 및 안내사항이 수정 저장되었습니다!");
-                    loadInfo(activePin); // 최신 상태 다시 불러오기
+                    loadInfo(activePin);
                 } else {
                     alert("저장 중 오류가 발생했습니다. 다시 시도해주세요.");
                     loadInfo(activePin);
