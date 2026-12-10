@@ -37,7 +37,6 @@
         .tab-content.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* 홈 상단 미비서류 알림 배너 */
         #alertBanner { display: none; background: #fffbeb; border: 1px solid #fde68a; color: #b45309; padding: 12px 15px; border-radius: 12px; font-size: 13px; font-weight: 600; margin-bottom: 15px; line-height: 1.5; cursor: pointer; }
 
         #qrcode { display: flex; justify-content: center; margin: 15px 0 8px 0; cursor: pointer; }
@@ -57,12 +56,34 @@
         .dash-sub { font-size: 12px; color: #94a3b8; margin-top: 4px; }
         .new-badge { display: none; position: absolute; top: 12px; right: 12px; background: #ef4444; color: white; font-size: 11px; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; align-items: center; justify-content: center; }
 
-        .stamp-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; border-radius: 12px; overflow: hidden; margin-top: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
-        .stamp-box { position: relative; background-color: #f8fafc; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--main-green); }
-        .stamp-grid.completed .stamp-box { border: none !important; }
-        .piece-top { grid-column: span 3; aspect-ratio: 3 / 2; } 
-        .piece-bottom { grid-column: span 2; aspect-ratio: 1 / 1; } 
-        .doc-name { font-size: 13px; font-weight: 700; color: var(--dark-green); position: relative; z-index: 2; word-break: keep-all; text-align: center; }
+        /* 🧩 4x2 직소 퍼즐 & 진행률 바 & 애니메이션 */
+        .progress-card { background: white; padding: 16px; border-radius: 14px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        .progress-top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+        .progress-bar-bg { width: 100%; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+        .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #16a34a); border-radius: 99px; transition: width 0.5s ease; }
+        .progress-cheer { font-size: 12px; color: #64748b; margin-top: 6px; font-weight: 600; }
+
+        .jigsaw-stage { position: relative; width: 100%; aspect-ratio: 2 / 1; background: #f1f5f9; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+        .jigsaw-svg { width: 100%; height: 100%; display: block; }
+        .jigsaw-piece { transform-box: fill-box; transform-origin: center; }
+        .jigsaw-piece.pop-in { opacity: 0; animation: piecePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+        @keyframes piecePop { 0% { opacity: 0; transform: scale(0.75); } 100% { opacity: 1; transform: scale(1); } }
+        .piece-border { transition: stroke-opacity 0.8s ease; }
+        .jigsaw-stage.merged .piece-border { stroke-opacity: 0 !important; }
+
+        /* 광택(Shimmer) 효과 */
+        .shimmer-overlay { position: absolute; top: 0; left: -120%; width: 60%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,0.65), transparent); pointer-events: none; }
+        .jigsaw-stage.merged .shimmer-overlay { animation: shimmerSweep 1.2s ease 0.5s forwards; }
+        @keyframes shimmerSweep { 0% { left: -120%; } 100% { left: 140%; } }
+
+        /* 선물상자 낙하 */
+        #giftOverlay { display: none; position: absolute; inset: 0; background: rgba(15,23,42,0.28); backdrop-filter: blur(1.5px); justify-content: center; align-items: center; flex-direction: column; cursor: pointer; z-index: 10; }
+        .gift-box { font-size: 64px; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.25)); animation: giftDrop 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .gift-hint { background: white; color: var(--dark-green); font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 20px; margin-top: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); animation: pulseHint 1.4s infinite; }
+        @keyframes giftDrop { 0% { transform: translateY(-160px) scale(0.8); opacity: 0; } 60% { transform: translateY(10px) scale(1.08); opacity: 1; } 80% { transform: translateY(-8px) scale(0.96); } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+        @keyframes pulseHint { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+        #confettiCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2000; display: none; }
 
         .pdf-container { width: 100%; height: 50vh; border-radius: 12px; overflow: hidden; background:#f1f5f9; margin-top: 15px; }
         iframe { width: 100%; height: 100%; border: none; }
@@ -79,7 +100,6 @@
         .btn-back-home { width: 100%; padding: 16px; background-color: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 20px; }
         .btn-delete { background: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: bold; }
 
-        /* 모달 공통 */
         .modal-backdrop { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.6); z-index: 999; justify-content: center; align-items: center; padding: 16px; box-sizing: border-box; backdrop-filter: blur(2px); }
         .modal-content { background: white; width: 100%; max-width: 400px; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; max-height: 88vh; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
         .modal-header { padding: 18px 20px; border-bottom: 1px solid #e2e8f0; background: var(--main-green); color: white; position: relative; }
@@ -88,7 +108,6 @@
         .modal-close { position: absolute; top: 14px; right: 15px; font-size: 26px; cursor: pointer; color: white; line-height: 1; }
         .modal-body { padding: 20px; font-size: 14px; line-height: 1.6; color: #334155; overflow-y: auto; background: #fff; }
 
-        /* 3x3 패턴 스타일 */
         .pattern-wrap { position: relative; width: 240px; height: 240px; margin: 15px auto; touch-action: none; user-select: none; }
         #patternCanvas { position: absolute; top: 0; left: 0; width: 240px; height: 240px; pointer-events: none; z-index: 1; }
         .pattern-grid { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); width: 240px; height: 240px; z-index: 2; }
@@ -98,15 +117,22 @@
         .pattern-dot.error { background: #ef4444; box-shadow: 0 0 0 3px #fee2e2; }
         #patternStatus { text-align: center; font-size: 14px; font-weight: 600; color: #64748b; min-height: 20px; }
 
-        /* 전담인력 확인 모달 내부 */
         .doc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
         .doc-item { display: flex; align-items: center; gap: 6px; background: #f8fafc; padding: 9px; border-radius: 10px; border: 1px solid #e2e8f0; font-size: 12px; font-weight: 600; }
         .doc-item input { width: 17px; height: 17px; accent-color: var(--main-green); margin: 0; }
+        .month-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+        .month-item { display: flex; align-items: center; justify-content: space-between; background: #fffbeb; padding: 8px 10px; border-radius: 9px; border: 1px solid #fde68a; font-size: 12px; font-weight: 600; }
+        .month-item label { display: flex; align-items: center; gap: 6px; flex: 1; cursor: pointer; }
+        .month-item input { width: 16px; height: 16px; accent-color: var(--main-green); margin: 0; }
+        .month-item.checked { background: #f0fdf4; border-color: #bbf7d0; color: #15803d; text-decoration: line-through; }
+        .del-item-btn { background: none; border: none; color: #94a3b8; font-size: 15px; cursor: pointer; padding: 0 4px; }
+        .add-row { display: flex; gap: 6px; margin-bottom: 12px; }
+        .add-row input { flex: 1; padding: 9px 10px; margin-bottom: 0; font-size: 13px; }
+        .add-row button { padding: 0 12px; background: #334155; color: white; border: none; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
         .preset-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
         .preset-btn { background: #ecfdf5; color: #15803d; border: 1px solid #bbf7d0; padding: 5px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; cursor: pointer; }
         .badge-done { background: #dcfce7; color: #15803d; padding: 8px; border-radius: 8px; font-size: 13px; font-weight: 700; text-align: center; margin-bottom: 12px; display: none; }
 
-        /* 주 52시간 주차별 게이지 */
         .week-row { margin-bottom: 14px; }
         .week-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 5px; }
         .bar-bg { width: 100%; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
@@ -119,6 +145,7 @@
 </head>
 <body>
 
+<canvas id="confettiCanvas"></canvas>
 <div id="global-loader"><div class="spinner"></div><div style="margin-top:15px; color:var(--main-green); font-weight:bold;">처리 중입니다...</div></div>
 
 <div id="top-header">
@@ -131,7 +158,7 @@
     <div class="menu-close" onclick="toggleMenu()">✕</div>
     <div class="menu-item" onclick="switchTab('home'); toggleMenu();">🏠 홈</div>
     <div class="menu-item" onclick="switchTab('schedule'); toggleMenu();">📅 일정표 확인</div>
-    <div class="menu-item" onclick="switchTab('mission'); toggleMenu();">🔍 서류 제출 확인</div>
+    <div class="menu-item" onclick="switchTab('mission'); toggleMenu();">🧩 서류 제출 확인</div>
     <div class="menu-item" onclick="switchTab('magazine'); toggleMenu();">📰 밀알 월간지</div>
     <div class="menu-item" onclick="openNoticeTab(); toggleMenu();">📢 공지사항</div>
     <div class="menu-item" style="color: #ef4444; margin-top: 20px;" onclick="logout()">로그아웃</div>
@@ -172,8 +199,6 @@
     <div id="dashboard-screen" style="display:none;">
         <div id="tab-home" class="tab-content active">
             <h2 style="font-size: 22px; margin-bottom: 12px;"><span id="welcomeMsg"></span> 선생님,<br>오늘도 좋은 하루 되세요! 🌿</h2>
-            
-            <!-- 미비 서류/안내 자동 알림 배너 -->
             <div id="alertBanner" onclick="switchTab('mission')"></div>
 
             <div class="card">
@@ -194,7 +219,7 @@
             </div>
             <div class="dashboard-grid">
                 <div class="dash-btn" onclick="switchTab('schedule')"><div class="dash-icon">📅</div><div class="dash-title">일정표 확인</div><div class="dash-sub">월간 일정 조회</div></div>
-                <div class="dash-btn" onclick="switchTab('mission')"><div class="dash-icon">🔍</div><div class="dash-title">서류제출 확인</div><div class="dash-sub">필수서류 현황</div></div>
+                <div class="dash-btn" onclick="switchTab('mission')"><div class="dash-icon">🧩</div><div class="dash-title">서류제출 확인</div><div class="dash-sub">필수서류 퍼즐</div></div>
                 <div class="dash-btn" onclick="switchTab('magazine')"><div class="dash-icon">📰</div><div class="dash-title">밀알 월간지</div><div class="dash-sub">재단 소식지</div></div>
                 <div class="dash-btn" onclick="openNoticeTab()">
                     <span class="new-badge" id="noticeBadge">N</span>
@@ -214,9 +239,24 @@
         </div>
         
         <div id="tab-mission" class="tab-content">
-            <h2 style="font-size: 20px;">🔍 필수 서류 퍼즐</h2>
-            <div id="successBanner" style="display:none; background:var(--light-green); padding:15px; border-radius:12px; margin-bottom:15px; text-align:center; font-weight:bold; color:var(--dark-green);">🎉 완벽해요! 모든 서류가 확인되었습니다.</div>
-            <div class="stamp-grid" id="stampGrid"></div>
+            <h2 style="font-size: 20px; margin-bottom: 12px;">🧩 필수 서류 퍼즐</h2>
+            <div class="progress-card">
+                <div class="progress-top">
+                    <span>서류 제출 진행률</span>
+                    <span id="puzzleCountText" style="color:var(--main-green);">0 / 8 완료</span>
+                </div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" id="puzzleProgressFill" style="width:0%;"></div></div>
+                <div class="progress-cheer" id="puzzleCheerText">필수 서류를 확인해 보세요!</div>
+            </div>
+
+            <div class="jigsaw-stage" id="jigsawStage">
+                <svg class="jigsaw-svg" id="jigsawSvg" viewBox="0 0 400 200"></svg>
+                <div class="shimmer-overlay"></div>
+                <div id="giftOverlay" onclick="openGiftCelebration()">
+                    <div class="gift-box">🎁</div>
+                    <div class="gift-hint">터치해서 선물 열기!</div>
+                </div>
+            </div>
             <button class="btn-back-home" onclick="switchTab('home')">⬅ 홈으로 돌아가기</button>
         </div>
         
@@ -264,6 +304,23 @@
     </div>
 </div>
 
+<!-- 퍼즐 완성 축하 모달 -->
+<div id="celebrate-modal" class="modal-backdrop">
+    <div class="modal-content" style="text-align:center;">
+        <div class="modal-header">
+            <div class="modal-close" onclick="document.getElementById('celebrate-modal').style.display='none'">×</div>
+            <div class="modal-title">🎉 필수 서류 100% 완료!</div>
+            <div class="modal-date">밀알 스마트 지원센터</div>
+        </div>
+        <div class="modal-body" style="padding:28px 20px;">
+            <div style="font-size:52px; margin-bottom:10px;">💐</div>
+            <div style="font-size:18px; font-weight:700; color:#15803d; margin-bottom:8px;"><span id="celebrateName"></span> 선생님, 정말 감사합니다!</div>
+            <div style="font-size:14px; color:#475569; line-height:1.6;">8가지 필수 서류를 모두 꼼꼼하게 제출해 주셨습니다.<br>선생님의 따뜻한 활동에 늘 감사드립니다. 🌿</div>
+            <button class="btn-primary" style="margin-top:20px;" onclick="document.getElementById('celebrate-modal').style.display='none'">확인</button>
+        </div>
+    </div>
+</div>
+
 <!-- 전담인력 패턴 인증 & 서류 체크 모달 -->
 <div id="pattern-modal" class="modal-backdrop">
     <div class="modal-content">
@@ -273,7 +330,6 @@
             <div class="modal-date" id="pModalSub">확인 패턴을 그려주세요</div>
         </div>
         <div class="modal-body">
-            <!-- 1단계: 패턴 입력 -->
             <div id="patternStep">
                 <div id="patternStatus">점을 이어 패턴을 입력하세요</div>
                 <div class="pattern-wrap" id="patternWrap">
@@ -292,14 +348,17 @@
                 </div>
             </div>
 
-            <!-- 2단계: 서류 체크 및 출근 저장 -->
             <div id="staffCheckStep" style="display:none;">
                 <div id="pTodayBadge" class="badge-done"></div>
                 <div style="font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">✅ 필수 서류 현황 (터치하여 수정)</div>
                 <div class="doc-grid" id="pDocGrid"></div>
 
-                <div style="font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">📌 당월 필요 서류</div>
-                <input type="text" id="pMonthDoc" placeholder="당월 필요 서류">
+                <div style="font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">📌 당월 필요 서류 (체크 및 추가)</div>
+                <div class="month-list" id="pMonthDocList"></div>
+                <div class="add-row">
+                    <input type="text" id="pNewMonthDoc" placeholder="추가 필요 서류 입력">
+                    <button type="button" onclick="addPMonthDoc()">+ 추가</button>
+                </div>
 
                 <div style="font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">💬 안내 및 특이사항</div>
                 <div class="preset-wrap" id="pPresetWrap"></div>
@@ -317,8 +376,9 @@
     const GITHUB_URL = "https://rudcjs277-cmyk.github.io/activity-"; 
     const LOGO_URL = "https://i.postimg.cc/Pq53xkMH/mil-aljang-aeinhwaldongjiwonsenteo-gibon-color.png"; 
 
-    let userPdfLinks = {}, userWeeklyHours = [], latestNoticeKey = "";
+    let userPdfLinks = {}, userWeeklyHours = [], userDocs = [], latestNoticeKey = "";
     let currentUserId = "", currentUserName = "", verifiedPattern = "";
+    let pMonthDocsState = [];
     const AUTO_LOGOUT_MS = 12 * 60 * 60 * 1000;
 
     window.onload = function() {
@@ -345,6 +405,7 @@
     function switchTab(tabId) {
         document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
         document.getElementById('tab-' + tabId).classList.add('active');
+        if (tabId === 'mission') renderJigsawPuzzle();
         window.scrollTo(0, 0); 
     }
 
@@ -352,6 +413,129 @@
         if (latestNoticeKey) localStorage.setItem('milal_last_notice', latestNoticeKey);
         document.getElementById('noticeBadge').style.display = 'none';
         switchTab('notice');
+    }
+
+    // 🧩 4x2 직소 퍼즐 경로 생성기 (400x200, 각 조각 100x100)
+    function getJigsawPath(col, row) {
+        const x = col * 100, y = row * 100;
+        let d = `M ${x} ${y} `;
+        // 상단 변
+        if (row === 0) { d += `L ${x + 100} ${y} `; }
+        else {
+            const dir = (col % 2 === 0) ? 1 : -1; // 위 조각의 하단 돌출 방향과 일치
+            d += `L ${x + 36} ${y} C ${x + 36} ${y + 18*dir}, ${x + 64} ${y + 18*dir}, ${x + 64} ${y} L ${x + 100} ${y} `;
+        }
+        // 우측 변
+        if (col === 3) { d += `L ${x + 100} ${y + 100} `; }
+        else {
+            const dir = (row === 0) ? 1 : -1;
+            d += `L ${x + 100} ${y + 36} C ${x + 100 + 18*dir} ${y + 36}, ${x + 100 + 18*dir} ${y + 64}, ${x + 100} ${y + 64} L ${x + 100} ${y + 100} `;
+        }
+        // 하단 변
+        if (row === 1) { d += `L ${x} ${y + 100} `; }
+        else {
+            const dir = (col % 2 === 0) ? 1 : -1;
+            d += `L ${x + 64} ${y + 100} C ${x + 64} ${y + 100 + 18*dir}, ${x + 36} ${y + 100 + 18*dir}, ${x + 36} ${y + 100} L ${x} ${y + 100} `;
+        }
+        // 좌측 변
+        if (col === 0) { d += `Z`; }
+        else {
+            const dir = (row === 0) ? 1 : -1;
+            d += `L ${x} ${y + 64} C ${x + 18*dir} ${y + 64}, ${x + 18*dir} ${y + 36}, ${x} ${y + 36} Z`;
+        }
+        return d;
+    }
+
+    function renderJigsawPuzzle() {
+        const svg = document.getElementById('jigsawSvg');
+        const stage = document.getElementById('jigsawStage');
+        const giftOverlay = document.getElementById('giftOverlay');
+        stage.classList.remove('merged');
+        giftOverlay.style.display = 'none';
+
+        let completedCount = 0;
+        let defsHtml = "<defs>";
+        let piecesHtml = "";
+
+        for (let i = 0; i < 8; i++) {
+            const col = i % 4, row = Math.floor(i / 4);
+            const doc = userDocs[i] || { name: `서류 ${i + 1}`, status: false };
+            const pathD = getJigsawPath(col, row);
+            const cx = col * 100 + 50, cy = row * 100 + 50;
+            if (doc.status) completedCount++;
+
+            defsHtml += `<clipPath id="clip-p-${i}"><path d="${pathD}"/></clipPath>`;
+
+            if (doc.status) {
+                piecesHtml += `
+                    <g class="jigsaw-piece pop-in" style="animation-delay:${i * 0.08}s;">
+                        <image href="${LOGO_URL}" x="0" y="0" width="400" height="200" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-p-${i})"/>
+                        <path class="piece-border" d="${pathD}" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6"/>
+                    </g>`;
+            } else {
+                const label = doc.name.length > 7 ? doc.name.substring(0, 7) + "…" : doc.name;
+                piecesHtml += `
+                    <g class="jigsaw-piece">
+                        <path d="${pathD}" fill="rgba(241,245,249,0.9)" stroke="#cbd5e1" stroke-width="1.5"/>
+                        <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">${label}</text>
+                    </g>`;
+            }
+        }
+        defsHtml += "</defs>";
+        svg.innerHTML = defsHtml + piecesHtml;
+
+        // 진행률 바 & 응원 문구 업데이트
+        const remain = 8 - completedCount;
+        document.getElementById('puzzleCountText').innerText = `${completedCount} / 8 완료`;
+        document.getElementById('puzzleProgressFill').style.width = `${(completedCount / 8) * 100}%`;
+        const cheerEl = document.getElementById('puzzleCheerText');
+        if (completedCount === 8) {
+            cheerEl.innerText = "🎉 모든 조각이 모였습니다! 선물상자를 눌러보세요.";
+            cheerEl.style.color = "#15803d";
+            setTimeout(() => { stage.classList.add('merged'); }, 900);
+            setTimeout(() => { giftOverlay.style.display = 'flex'; }, 1900);
+        } else if (remain === 1) {
+            cheerEl.innerText = "🔥 마지막 1조각만 채우면 퍼즐이 완성돼요!";
+            cheerEl.style.color = "#ea580c";
+        } else {
+            cheerEl.innerText = `조금만 더 힘내세요! ${remain}조각 남았어요.`;
+            cheerEl.style.color = "#64748b";
+        }
+    }
+
+    function openGiftCelebration() {
+        document.getElementById('giftOverlay').style.display = 'none';
+        document.getElementById('celebrateName').innerText = currentUserName;
+        document.getElementById('celebrate-modal').style.display = 'flex';
+        launchConfetti();
+    }
+
+    function launchConfetti() {
+        const canvas = document.getElementById('confettiCanvas');
+        canvas.style.display = 'block';
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const ctx = canvas.getContext('2d');
+        const colors = ['#16a34a', '#f59e0b', '#3b82f6', '#ec4899', '#8b5cf6', '#ef4444'];
+        const parts = Array.from({ length: 90 }, () => ({
+            x: canvas.width / 2, y: canvas.height / 2,
+            vx: (Math.random() - 0.5) * 14, vy: (Math.random() - 0.7) * 14,
+            size: Math.random() * 7 + 4, color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 10
+        }));
+        let frame = 0;
+        function tick() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            parts.forEach(p => {
+                p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.rot += p.vrot;
+                ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+                ctx.fillStyle = p.color; ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size * 0.6);
+                ctx.restore();
+            });
+            if (++frame < 110) requestAnimationFrame(tick);
+            else { ctx.clearRect(0, 0, canvas.width, canvas.height); canvas.style.display = 'none'; }
+        }
+        tick();
     }
 
     function renderMonthButtons() {
@@ -452,6 +636,7 @@
                     currentUserId = id;
                     currentUserName = data.name;
                     userWeeklyHours = data.weeklyHours || [];
+                    userDocs = data.docs || [];
 
                     if(!isAuto && document.getElementById('keepLogin').checked) {
                         localStorage.setItem('milal_auto_login', JSON.stringify({ id: id, pw: pw, timestamp: new Date().getTime() }));
@@ -472,40 +657,17 @@
 
                     if(data.pdfLinks) { userPdfLinks = data.pdfLinks; renderMonthButtons(); }
 
-                    // 필수서류 퍼즐 및 미비서류 알림 배너
-                    const stampGrid = document.getElementById('stampGrid');
-                    stampGrid.innerHTML = "";
-                    let allCompleted = true, hasDocs = false, missingCount = 0;
-                    const puzzleConfig = [
-                        { class: 'piece-top', size: '200% 300%', pos: '0% 0%' }, { class: 'piece-top', size: '200% 300%', pos: '100% 0%' },   
-                        { class: 'piece-bottom', size: '300% 300%', pos: '0% 50%' }, { class: 'piece-bottom', size: '300% 300%', pos: '50% 50%' },
-                        { class: 'piece-bottom', size: '300% 300%', pos: '100% 50%' }, { class: 'piece-bottom', size: '300% 300%', pos: '0% 100%' }, 
-                        { class: 'piece-bottom', size: '300% 300%', pos: '50% 100%' }, { class: 'piece-bottom', size: '300% 300%', pos: '100% 100%' }
-                    ];
+                    const missingCount = userDocs.filter(d => !d.status).length;
+                    const pendingMonthDocs = (data.monthDoc || "").split(/[,\n]+/).map(s => s.trim())
+                        .filter(s => s && s !== "없음" && !s.startsWith("[완료]"));
 
-                    if(data.docs && data.docs.length > 0) {
-                        hasDocs = true;
-                        for (let i = 0; i < 8; i++) {
-                            let doc = data.docs[i]; let conf = puzzleConfig[i];
-                            if (doc) {
-                                if (!doc.status) { allCompleted = false; missingCount++; }
-                                let bgStyle = doc.status ? `background-image: url('${LOGO_URL}'); background-size: ${conf.size}; background-position: ${conf.pos};` : '';
-                                let textStyle = doc.status ? `display: none;` : '';
-                                stampGrid.innerHTML += `<div class="stamp-box ${conf.class}" style="${bgStyle}"><div class="doc-name" style="${textStyle}">${doc.name}</div></div>`;
-                            }
-                        }
-                    } else { allCompleted = false; }
-                    if (allCompleted && hasDocs) { document.getElementById('successBanner').style.display = 'block'; stampGrid.classList.add('completed'); }
-
-                    // 홈 상단 미비서류/당월 필요서류 알림 배너
                     const alertBanner = document.getElementById('alertBanner');
                     let alertMsgs = [];
                     if (missingCount > 0) alertMsgs.push(`⚠️ 미제출 필수서류가 ${missingCount}건 있습니다.`);
-                    if (data.monthDoc && data.monthDoc !== "없음") alertMsgs.push(`📌 당월 필요서류: ${data.monthDoc}`);
+                    if (pendingMonthDocs.length > 0) alertMsgs.push(`📌 당월 필요서류: ${pendingMonthDocs.join(", ")}`);
                     if (alertMsgs.length > 0) { alertBanner.innerHTML = alertMsgs.join("<br>"); alertBanner.style.display = 'block'; }
                     else { alertBanner.style.display = 'none'; }
 
-                    // 공지사항 렌더링 및 새 공지 자동 팝업/배지
                     renderNotices(data.notices, false);
                     if (data.notices && data.notices.length > 0) {
                         const newest = data.notices[0];
@@ -596,6 +758,35 @@
         document.getElementById('patternCanvas').getContext('2d').clearRect(0, 0, 240, 240);
     }
 
+    function renderPMonthDocs() {
+        const list = document.getElementById('pMonthDocList');
+        list.innerHTML = "";
+        if (pMonthDocsState.length === 0) {
+            list.innerHTML = `<div style="font-size:12px; color:#94a3b8; padding:4px 2px;">등록된 당월 필요 서류가 없습니다.</div>`;
+            return;
+        }
+        pMonthDocsState.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = `month-item ${item.done ? 'checked' : ''}`;
+            div.innerHTML = `
+                <label>
+                    <input type="checkbox" ${item.done ? 'checked' : ''} onchange="pMonthDocsState[${idx}].done=!pMonthDocsState[${idx}].done; renderPMonthDocs();">
+                    <span>${item.text}</span>
+                </label>
+                <button type="button" class="del-item-btn" onclick="pMonthDocsState.splice(${idx},1); renderPMonthDocs();">×</button>`;
+            list.appendChild(div);
+        });
+    }
+
+    function addPMonthDoc() {
+        const input = document.getElementById('pNewMonthDoc');
+        const val = input.value.trim();
+        if (!val) return;
+        pMonthDocsState.push({ text: val, done: false });
+        input.value = "";
+        renderPMonthDocs();
+    }
+
     function loadPatternCheck(patternStr) {
         document.getElementById('patternStatus').innerText = "확인 중...";
         fetch(`${API_URL}?action=loadScan&id=${encodeURIComponent(currentUserId)}&authType=pattern&authCode=${encodeURIComponent(patternStr)}`)
@@ -607,8 +798,13 @@
                     document.getElementById('staffCheckStep').style.display = 'block';
                     document.getElementById('pModalTitle').innerText = `📋 ${data.name} 선생님 확인`;
                     document.getElementById('pModalSub').innerText = "서류·안내사항 확인 후 저장하세요";
-                    document.getElementById('pMonthDoc').value = data.monthDoc || "";
                     document.getElementById('pInquiry').value = data.inquiry || "";
+
+                    pMonthDocsState = (data.monthDoc && data.monthDoc !== "없음")
+                        ? data.monthDoc.split(/[,\n]+/).map(s => s.trim()).filter(Boolean).map(item =>
+                            item.startsWith("[완료]") ? { text: item.replace(/^\[완료\]\s*/, ""), done: true } : { text: item, done: false })
+                        : [];
+                    renderPMonthDocs();
 
                     const badge = document.getElementById('pTodayBadge');
                     const pBtn = document.getElementById('pPrimaryBtn');
@@ -657,7 +853,7 @@
 
     function savePatternCheck(recordAttendance) {
         const chks = Array.from(document.querySelectorAll('.p-doc-chk')).map(c => c.checked ? "1" : "0").join(",");
-        const monthDoc = document.getElementById('pMonthDoc').value.trim();
+        const monthDoc = pMonthDocsState.map(item => item.done ? `[완료] ${item.text}` : item.text).join(", ");
         const inquiry = document.getElementById('pInquiry').value.trim();
 
         document.getElementById('global-loader').style.display = 'flex';
@@ -669,7 +865,7 @@
                 if (data.success) {
                     alert(data.recorded ? `✓ 출근 기록(${data.time}) 및 내용이 저장되었습니다!` : "✓ 서류 및 안내사항이 수정 저장되었습니다!");
                     closePatternModal();
-                    loginProcess(true); // 퍼즐 및 배너 최신 상태로 즉시 갱신
+                    loginProcess(true);
                 } else { alert("저장 중 오류가 발생했습니다."); }
             }).catch(() => { document.getElementById('global-loader').style.display = 'none'; alert("통신 오류가 발생했습니다."); });
     }
