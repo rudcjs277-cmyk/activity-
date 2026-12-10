@@ -23,31 +23,39 @@
 
         #login-screen { display: flex; flex-direction: column; align-items: center; margin-top: 10vh; background: white; padding: 40px 20px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); width: 100%; max-width: 400px; }
         .center-logo { width: 90%; max-width: 260px; height: auto; margin-bottom: 25px; object-fit: contain; }
-        input[type="text"], input[type="password"] { width: 100%; padding: 16px; margin-bottom: 15px; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 16px; background-color: #f8fafc; box-sizing: border-box; font-family: 'Pretendard', sans-serif; }
+        input[type="text"], input[type="password"], input[type="number"], textarea { width: 100%; padding: 14px; margin-bottom: 12px; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 15px; background-color: #f8fafc; box-sizing: border-box; font-family: 'Pretendard', sans-serif; }
         
         .checkbox-container { width: 100%; display: flex; align-items: center; margin-bottom: 20px; padding-left: 5px; }
         .checkbox-container input { width: 18px; height: 18px; margin: 0 8px 0 0; cursor: pointer; accent-color: var(--main-green); }
         .checkbox-container label { font-size: 14px; color: #64748b; cursor: pointer; }
 
-        button.btn-primary { width: 100%; padding: 16px; background: linear-gradient(135deg, var(--main-green) 0%, var(--dark-green) 100%); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; }
+        button.btn-primary { width: 100%; padding: 15px; background: linear-gradient(135deg, var(--main-green) 0%, var(--dark-green) 100%); color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
+        button.btn-sub { width: 100%; padding: 11px; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 8px; }
 
         .card { background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); margin-bottom: 20px; }
         .tab-content { display: none; animation: fadeIn 0.3s ease; }
         .tab-content.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        
+
+        /* 홈 상단 미비서류 알림 배너 */
+        #alertBanner { display: none; background: #fffbeb; border: 1px solid #fde68a; color: #b45309; padding: 12px 15px; border-radius: 12px; font-size: 13px; font-weight: 600; margin-bottom: 15px; line-height: 1.5; cursor: pointer; }
+
         #qrcode { display: flex; justify-content: center; margin: 15px 0 8px 0; cursor: pointer; }
         .qr-hint { text-align: center; font-size: 12px; color: #64748b; margin-bottom: 10px; }
         .time-box { display: flex; justify-content: space-between; background: #f8fafc; padding: 15px; border-radius: 12px; margin-top: 10px; }
-        .time-box div { text-align: center; width: 48%; }
+        .time-box > div { text-align: center; width: 48%; }
+        .time-click { cursor: pointer; border-radius: 10px; padding: 4px; transition: background 0.2s; }
+        .time-click:active { background: #e2e8f0; }
         .time-label { font-size: 12px; color: #64748b; }
         .time-value { font-size: 22px; font-weight: 700; margin-top: 5px; }
+        .time-sub { font-size: 11px; color: var(--main-green); font-weight: 600; margin-top: 3px; }
 
         .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 10px; }
-        .dash-btn { background: white; border-radius: 16px; padding: 20px 15px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.04); cursor: pointer; border: 1px solid #f1f5f9; }
+        .dash-btn { position: relative; background: white; border-radius: 16px; padding: 20px 15px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.04); cursor: pointer; border: 1px solid #f1f5f9; }
         .dash-icon { font-size: 24px; margin-bottom: 10px; }
         .dash-title { font-size: 15px; font-weight: 700; color: #1e293b; }
         .dash-sub { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+        .new-badge { display: none; position: absolute; top: 12px; right: 12px; background: #ef4444; color: white; font-size: 11px; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; align-items: center; justify-content: center; }
 
         .stamp-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; border-radius: 12px; overflow: hidden; margin-top: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
         .stamp-box { position: relative; background-color: #f8fafc; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--main-green); }
@@ -59,7 +67,7 @@
         .pdf-container { width: 100%; height: 50vh; border-radius: 12px; overflow: hidden; background:#f1f5f9; margin-top: 15px; }
         iframe { width: 100%; height: 100%; border: none; }
         .month-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
-        .month-btn { padding: 10px 0; background: white; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-weight: 600; color: #475569; cursor: pointer; text-align: center; transition: all 0.2s; }
+        .month-btn { padding: 10px 0; background: white; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-weight: 600; color: #475569; cursor: pointer; text-align: center; }
         .month-btn.active { background: var(--main-green); color: white; border-color: var(--main-green); }
         .month-btn:disabled { background: #f8fafc; color: #cbd5e1; cursor: not-allowed; border-color: #f1f5f9; }
 
@@ -69,18 +77,18 @@
         .notice-date { font-size: 12px; color: #94a3b8; }
         .empty-notice { text-align: center; color: #94a3b8; font-size: 14px; padding: 20px 0; }
         .btn-back-home { width: 100%; padding: 16px; background-color: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 20px; }
-
-        /* 공지사항 & 패턴 모달 공통 */
-        .modal-backdrop { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.6); z-index: 999; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; backdrop-filter: blur(2px); }
-        .modal-content { background: white; width: 100%; max-width: 380px; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; max-height: 85vh; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
-        .modal-header { padding: 20px; border-bottom: 1px solid #e2e8f0; background: var(--main-green); color: white; position: relative; }
-        .modal-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; padding-right: 20px; }
-        .modal-date { font-size: 13px; color: var(--light-green); }
-        .modal-close { position: absolute; top: 15px; right: 15px; font-size: 26px; cursor: pointer; color: white; line-height: 1; }
-        .modal-body { padding: 25px 20px; font-size: 15px; line-height: 1.7; color: #334155; overflow-y: auto; white-space: pre-wrap; background: #fafafa; }
         .btn-delete { background: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: bold; }
 
-        /* 3x3 패턴 인증 스타일 */
+        /* 모달 공통 */
+        .modal-backdrop { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.6); z-index: 999; justify-content: center; align-items: center; padding: 16px; box-sizing: border-box; backdrop-filter: blur(2px); }
+        .modal-content { background: white; width: 100%; max-width: 400px; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; max-height: 88vh; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+        .modal-header { padding: 18px 20px; border-bottom: 1px solid #e2e8f0; background: var(--main-green); color: white; position: relative; }
+        .modal-title { font-size: 17px; font-weight: 700; margin-bottom: 4px; padding-right: 24px; }
+        .modal-date { font-size: 12px; color: var(--light-green); }
+        .modal-close { position: absolute; top: 14px; right: 15px; font-size: 26px; cursor: pointer; color: white; line-height: 1; }
+        .modal-body { padding: 20px; font-size: 14px; line-height: 1.6; color: #334155; overflow-y: auto; background: #fff; }
+
+        /* 3x3 패턴 스타일 */
         .pattern-wrap { position: relative; width: 240px; height: 240px; margin: 15px auto; touch-action: none; user-select: none; }
         #patternCanvas { position: absolute; top: 0; left: 0; width: 240px; height: 240px; pointer-events: none; z-index: 1; }
         .pattern-grid { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); width: 240px; height: 240px; z-index: 2; }
@@ -89,6 +97,20 @@
         .pattern-dot.active { background: var(--main-green); box-shadow: 0 0 0 3px var(--light-green); transform: scale(1.25); }
         .pattern-dot.error { background: #ef4444; box-shadow: 0 0 0 3px #fee2e2; }
         #patternStatus { text-align: center; font-size: 14px; font-weight: 600; color: #64748b; min-height: 20px; }
+
+        /* 전담인력 확인 모달 내부 */
+        .doc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+        .doc-item { display: flex; align-items: center; gap: 6px; background: #f8fafc; padding: 9px; border-radius: 10px; border: 1px solid #e2e8f0; font-size: 12px; font-weight: 600; }
+        .doc-item input { width: 17px; height: 17px; accent-color: var(--main-green); margin: 0; }
+        .preset-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+        .preset-btn { background: #ecfdf5; color: #15803d; border: 1px solid #bbf7d0; padding: 5px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; cursor: pointer; }
+        .badge-done { background: #dcfce7; color: #15803d; padding: 8px; border-radius: 8px; font-size: 13px; font-weight: 700; text-align: center; margin-bottom: 12px; display: none; }
+
+        /* 주 52시간 주차별 게이지 */
+        .week-row { margin-bottom: 14px; }
+        .week-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+        .bar-bg { width: 100%; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 99px; transition: width 0.4s ease; }
 
         #global-loader { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(255,255,255,0.9); z-index: 1000; display: none; flex-direction: column; justify-content: center; align-items: center; }
         .spinner { width: 50px; height: 50px; border: 4px solid var(--light-green); border-top: 4px solid var(--main-green); border-radius: 50%; animation: spin 1s linear infinite; }
@@ -111,7 +133,7 @@
     <div class="menu-item" onclick="switchTab('schedule'); toggleMenu();">📅 일정표 확인</div>
     <div class="menu-item" onclick="switchTab('mission'); toggleMenu();">🔍 서류 제출 확인</div>
     <div class="menu-item" onclick="switchTab('magazine'); toggleMenu();">📰 밀알 월간지</div>
-    <div class="menu-item" onclick="switchTab('notice'); toggleMenu();">📢 공지사항</div>
+    <div class="menu-item" onclick="openNoticeTab(); toggleMenu();">📢 공지사항</div>
     <div class="menu-item" style="color: #ef4444; margin-top: 20px;" onclick="logout()">로그아웃</div>
 </div>
 
@@ -131,39 +153,53 @@
         <h2 style="font-size: 22px; margin-bottom: 20px;">⚙️ 관리자 설정</h2>
         <div class="card">
             <div style="font-size: 16px; font-weight: 700; color: #1e293b; margin-bottom: 10px;">💵 시급 단가 관리</div>
-            <input type="number" id="adminRateInput" placeholder="단가 불러오는 중..." style="font-weight:bold; color:var(--main-green); width:100%; padding:10px; box-sizing:border-box;">
-            <button class="btn-primary" onclick="updateAdminRate()" style="margin-top:10px;">적용하기</button>
+            <input type="number" id="adminRateInput" placeholder="단가 불러오는 중..." style="font-weight:bold; color:var(--main-green);">
+            <button class="btn-primary" onclick="updateAdminRate()">적용하기</button>
         </div>
-        <div class="card" style="margin-top:20px;">
+        <div class="card">
             <div style="font-size: 16px; font-weight: 700; color: #1e293b; margin-bottom: 10px;">📢 공지사항 글쓰기</div>
-            <input type="text" id="adminNoticeTitle" placeholder="공지 제목 입력" style="width:100%; padding:12px; margin-bottom:10px; box-sizing:border-box;">
-            <textarea id="adminNoticeContent" placeholder="공지할 내용을 적어주세요." style="width:100%; padding:12px; margin-bottom:10px; border:1px solid #e2e8f0; border-radius:12px; font-size:15px; height:120px; resize:none; box-sizing:border-box; background-color:#f8fafc;"></textarea>
+            <input type="text" id="adminNoticeTitle" placeholder="공지 제목 입력">
+            <textarea id="adminNoticeContent" placeholder="공지할 내용을 적어주세요." style="height:120px;"></textarea>
             <button class="btn-primary" onclick="addAdminNotice()">새 공지 등록하기</button>
             <div style="margin-top:25px; border-top:1px solid #e2e8f0; padding-top:15px;">
                 <div style="font-size: 14px; font-weight: 700; color: #1e293b; margin-bottom: 10px;">등록된 공지 목록</div>
                 <ul class="notice-list" id="adminNoticeList"></ul>
             </div>
         </div>
-        <button class="btn-primary" style="background:#64748b; margin-top:10px;" onclick="logout()">로그아웃 (나가기)</button>
+        <button class="btn-primary" style="background:#64748b;" onclick="logout()">로그아웃 (나가기)</button>
     </div>
 
     <div id="dashboard-screen" style="display:none;">
         <div id="tab-home" class="tab-content active">
-            <h2 style="font-size: 22px; margin-bottom: 15px;"><span id="welcomeMsg"></span> 선생님,<br>오늘도 좋은 하루 되세요! 🌿</h2>
+            <h2 style="font-size: 22px; margin-bottom: 12px;"><span id="welcomeMsg"></span> 선생님,<br>오늘도 좋은 하루 되세요! 🌿</h2>
+            
+            <!-- 미비 서류/안내 자동 알림 배너 -->
+            <div id="alertBanner" onclick="switchTab('mission')"></div>
+
             <div class="card">
                 <div style="font-weight:700; color:#1e293b; display:flex; align-items:center; gap:8px;"><span>📱</span> 나의 출근 바코드 (QR)</div>
                 <div id="qrcode" onclick="openPatternModal()"></div>
                 <div class="qr-hint">💡 전담인력 확인 시 QR을 스캔하거나 직접 터치하세요</div>
                 <div class="time-box">
-                    <div><div class="time-label">이번 달 실제 근무</div><div class="time-value" style="color:var(--main-green);"><span id="realTime">0</span>h</div></div>
-                    <div><div class="time-label">이번 달 가산 적용</div><div class="time-value" style="color:#f59e0b;"><span id="extraTime">0</span>h</div></div>
+                    <div class="time-click" onclick="openWeeklyModal()">
+                        <div class="time-label">이번 달 실제 근무</div>
+                        <div class="time-value" style="color:var(--main-green);"><span id="realTime">0</span>h</div>
+                        <div class="time-sub">주차별 보기 ▸</div>
+                    </div>
+                    <div>
+                        <div class="time-label">이번 달 가산 적용</div>
+                        <div class="time-value" style="color:#f59e0b;"><span id="extraTime">0</span>h</div>
+                    </div>
                 </div>
             </div>
             <div class="dashboard-grid">
                 <div class="dash-btn" onclick="switchTab('schedule')"><div class="dash-icon">📅</div><div class="dash-title">일정표 확인</div><div class="dash-sub">월간 일정 조회</div></div>
                 <div class="dash-btn" onclick="switchTab('mission')"><div class="dash-icon">🔍</div><div class="dash-title">서류제출 확인</div><div class="dash-sub">필수서류 현황</div></div>
                 <div class="dash-btn" onclick="switchTab('magazine')"><div class="dash-icon">📰</div><div class="dash-title">밀알 월간지</div><div class="dash-sub">재단 소식지</div></div>
-                <div class="dash-btn" onclick="switchTab('notice')"><div class="dash-icon">📢</div><div class="dash-title">공지사항</div><div class="dash-sub">센터 주요 알림</div></div>
+                <div class="dash-btn" onclick="openNoticeTab()">
+                    <span class="new-badge" id="noticeBadge">N</span>
+                    <div class="dash-icon">📢</div><div class="dash-title">공지사항</div><div class="dash-sub">센터 주요 알림</div>
+                </div>
             </div>
         </div>
 
@@ -188,7 +224,7 @@
             <h2 style="font-size: 20px;">📰 밀알 월간지</h2>
             <div class="card" style="text-align:center; padding: 40px 20px;">
                 <div style="font-size: 40px; margin-bottom: 10px;">🌿</div>
-                <div style="font-size: 18px; font-weight: bold; color: var(--main-green);">2026년 9월호</div>
+                <div style="font-size: 18px; font-weight: bold; color: var(--main-green);">2026년 12월호</div>
                 <div style="color: #64748b; margin-top: 10px; font-size: 14px;">이번 달 밀알의 따뜻한 소식들을 준비 중입니다.</div>
             </div>
             <button class="btn-back-home" onclick="switchTab('home')">⬅ 홈으로 돌아가기</button>
@@ -212,46 +248,77 @@
             <div class="modal-title" id="modalTitle">공지 제목</div>
             <div class="modal-date" id="modalDate">2026.00.00</div>
         </div>
-        <div class="modal-body" id="modalBody">내용</div>
+        <div class="modal-body" id="modalBody" style="white-space:pre-wrap; background:#fafafa;">내용</div>
     </div>
 </div>
 
-<!-- 전담인력 패턴 출근 인증 모달 -->
+<!-- 주 52시간 주차별 근무시간 모달 -->
+<div id="weekly-modal" class="modal-backdrop">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div class="modal-close" onclick="document.getElementById('weekly-modal').style.display='none'">×</div>
+            <div class="modal-title">⏱️ 주차별 실제 근무시간</div>
+            <div class="modal-date">월~일 기준 (주 52시간 한도)</div>
+        </div>
+        <div class="modal-body" id="weeklyBody"></div>
+    </div>
+</div>
+
+<!-- 전담인력 패턴 인증 & 서류 체크 모달 -->
 <div id="pattern-modal" class="modal-backdrop">
     <div class="modal-content">
         <div class="modal-header">
             <div class="modal-close" onclick="closePatternModal()">×</div>
-            <div class="modal-title">🔒 전담인력 출근 확인</div>
-            <div class="modal-date">확인 패턴을 그려주세요</div>
+            <div class="modal-title" id="pModalTitle">🔒 전담인력 출근 확인</div>
+            <div class="modal-date" id="pModalSub">확인 패턴을 그려주세요</div>
         </div>
-        <div class="modal-body" style="text-align:center; background:white;">
-            <div id="patternStatus">점을 이어 패턴을 입력하세요</div>
-            <div class="pattern-wrap" id="patternWrap">
-                <canvas id="patternCanvas" width="240" height="240"></canvas>
-                <div class="pattern-grid">
-                    <div class="pattern-cell"><div class="pattern-dot" data-num="1"></div></div>
-                    <div class="pattern-cell"><div class="pattern-dot" data-num="2"></div></div>
-                    <div class="pattern-cell"><div class="pattern-dot" data-num="3"></div></div>
-                    <div class="pattern-cell"><div class="pattern-dot" data-num="4"></div></div>
-                    <div class="pattern-cell"><div class="pattern-dot" data-num="5"></div></div>
-                    <div class="pattern-cell"><div class="pattern-dot" data-num="6"></div></div>
-                    <div class="pattern-cell"><div class="pattern-dot" data-num="7"></div></div>
-                    <div class="pattern-cell"><div class="pattern-dot" data-num="8"></div></div>
-                    <div class="pattern-cell"><div class="pattern-dot" data-num="9"></div></div>
+        <div class="modal-body">
+            <!-- 1단계: 패턴 입력 -->
+            <div id="patternStep">
+                <div id="patternStatus">점을 이어 패턴을 입력하세요</div>
+                <div class="pattern-wrap" id="patternWrap">
+                    <canvas id="patternCanvas" width="240" height="240"></canvas>
+                    <div class="pattern-grid">
+                        <div class="pattern-cell"><div class="pattern-dot" data-num="1"></div></div>
+                        <div class="pattern-cell"><div class="pattern-dot" data-num="2"></div></div>
+                        <div class="pattern-cell"><div class="pattern-dot" data-num="3"></div></div>
+                        <div class="pattern-cell"><div class="pattern-dot" data-num="4"></div></div>
+                        <div class="pattern-cell"><div class="pattern-dot" data-num="5"></div></div>
+                        <div class="pattern-cell"><div class="pattern-dot" data-num="6"></div></div>
+                        <div class="pattern-cell"><div class="pattern-dot" data-num="7"></div></div>
+                        <div class="pattern-cell"><div class="pattern-dot" data-num="8"></div></div>
+                        <div class="pattern-cell"><div class="pattern-dot" data-num="9"></div></div>
+                    </div>
                 </div>
+            </div>
+
+            <!-- 2단계: 서류 체크 및 출근 저장 -->
+            <div id="staffCheckStep" style="display:none;">
+                <div id="pTodayBadge" class="badge-done"></div>
+                <div style="font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">✅ 필수 서류 현황 (터치하여 수정)</div>
+                <div class="doc-grid" id="pDocGrid"></div>
+
+                <div style="font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">📌 당월 필요 서류</div>
+                <input type="text" id="pMonthDoc" placeholder="당월 필요 서류">
+
+                <div style="font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">💬 안내 및 특이사항</div>
+                <div class="preset-wrap" id="pPresetWrap"></div>
+                <textarea id="pInquiry" placeholder="안내사항 입력" style="height:80px;"></textarea>
+
+                <button class="btn-primary" id="pPrimaryBtn">✓ 출근 기록 및 내용 저장</button>
+                <button class="btn-sub" id="pExtraBtn" style="display:none;" onclick="savePatternCheck(true)">+ 추가 출근 기록 포함하여 저장</button>
             </div>
         </div>
     </div>
 </div>
 
 <script>
-    // ★ 새로 배포한 앱스 스크립트 웹 앱 을 아래에 넣어주세요
-    const API_URL = "https://script.google.com/macros/s/AKfycbxuXd67Ux81lNSAi-uQTFYIYfbDnfVHN7NfAZ3a8oFx-fuPUZgyMwK8tzP2uDlXhyQ0aQ/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbyyDVWw9P1Tvl5BcKlsNYOBItV28ur3olYNqoQGMNvWjPZFr3nk5LQgAzaZfL8xMi_8FA/exec";
     const GITHUB_URL = "https://rudcjs277-cmyk.github.io/activity-"; 
     const LOGO_URL = "https://i.postimg.cc/Pq53xkMH/mil-aljang-aeinhwaldongjiwonsenteo-gibon-color.png"; 
 
-    let userPdfLinks = {}; 
-    let currentUserId = "", currentUserName = "";
+    let userPdfLinks = {}, userWeeklyHours = [], latestNoticeKey = "";
+    let currentUserId = "", currentUserName = "", verifiedPattern = "";
     const AUTO_LOGOUT_MS = 12 * 60 * 60 * 1000;
 
     window.onload = function() {
@@ -264,9 +331,7 @@
                 document.getElementById('userPw').value = data.pw;
                 document.getElementById('keepLogin').checked = true;
                 loginProcess(true);
-            } else {
-                localStorage.removeItem('milal_auto_login');
-            }
+            } else { localStorage.removeItem('milal_auto_login'); }
         }
     };
 
@@ -281,6 +346,12 @@
         document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
         document.getElementById('tab-' + tabId).classList.add('active');
         window.scrollTo(0, 0); 
+    }
+
+    function openNoticeTab() {
+        if (latestNoticeKey) localStorage.setItem('milal_last_notice', latestNoticeKey);
+        document.getElementById('noticeBadge').style.display = 'none';
+        switchTab('notice');
     }
 
     function renderMonthButtons() {
@@ -317,6 +388,27 @@
     }
     function closeNotice() { document.getElementById('notice-modal').style.display = 'none'; }
 
+    function openWeeklyModal() {
+        const body = document.getElementById('weeklyBody');
+        body.innerHTML = "";
+        if (!userWeeklyHours || userWeeklyHours.length === 0) {
+            body.innerHTML = "<div style='text-align:center; color:#94a3b8; padding:20px 0;'>이번 달 바우처 근무 내역이 없습니다.</div>";
+        } else {
+            userWeeklyHours.forEach(w => {
+                const h = parseFloat(w.hours) || 0;
+                const pct = Math.min((h / 52) * 100, 100);
+                const color = (h > 52) ? "#ef4444" : (h >= 45 ? "#f59e0b" : "#16a34a");
+                const warn = (h > 52) ? " ⚠️초과" : (h >= 45 ? " 주의" : "");
+                body.innerHTML += `
+                    <div class="week-row">
+                        <div class="week-top"><span>${w.label}</span><span style="color:${color}">${h}h / 52h${warn}</span></div>
+                        <div class="bar-bg"><div class="bar-fill" style="width:${pct}%; background:${color};"></div></div>
+                    </div>`;
+            });
+        }
+        document.getElementById('weekly-modal').style.display = 'flex';
+    }
+
     function renderNotices(notices, isAdmin) {
         const listEl = document.getElementById(isAdmin ? 'adminNoticeList' : 'userNoticeList');
         listEl.innerHTML = "";
@@ -327,7 +419,9 @@
                     <div><div class="notice-title">${n.title}</div><div class="notice-date">${n.date}</div></div>
                     <button class="btn-delete" onclick="deleteAdminNotice(${n.row})">삭제</button></li>`;
             } else {
-                listEl.innerHTML += `<li class="notice-item" onclick="openNotice('${n.title}', '${n.date}', '${n.content.replace(/\n/g, '\\n')}')">
+                const safeTitle = n.title.replace(/'/g, "\\'");
+                const safeContent = n.content.replace(/'/g, "\\'").replace(/\n/g, "\\n");
+                listEl.innerHTML += `<li class="notice-item" onclick="openNotice('${safeTitle}', '${n.date}', '${safeContent}')">
                     <div class="notice-title">${n.title}</div><div class="notice-date">${n.date}</div></li>`;
             }
         });
@@ -357,6 +451,7 @@
                 if(data.success) {
                     currentUserId = id;
                     currentUserName = data.name;
+                    userWeeklyHours = data.weeklyHours || [];
 
                     if(!isAuto && document.getElementById('keepLogin').checked) {
                         localStorage.setItem('milal_auto_login', JSON.stringify({ id: id, pw: pw, timestamp: new Date().getTime() }));
@@ -377,9 +472,10 @@
 
                     if(data.pdfLinks) { userPdfLinks = data.pdfLinks; renderMonthButtons(); }
 
+                    // 필수서류 퍼즐 및 미비서류 알림 배너
                     const stampGrid = document.getElementById('stampGrid');
                     stampGrid.innerHTML = "";
-                    let allCompleted = true; let hasDocs = false;
+                    let allCompleted = true, hasDocs = false, missingCount = 0;
                     const puzzleConfig = [
                         { class: 'piece-top', size: '200% 300%', pos: '0% 0%' }, { class: 'piece-top', size: '200% 300%', pos: '100% 0%' },   
                         { class: 'piece-bottom', size: '300% 300%', pos: '0% 50%' }, { class: 'piece-bottom', size: '300% 300%', pos: '50% 50%' },
@@ -392,7 +488,7 @@
                         for (let i = 0; i < 8; i++) {
                             let doc = data.docs[i]; let conf = puzzleConfig[i];
                             if (doc) {
-                                if (!doc.status) allCompleted = false;
+                                if (!doc.status) { allCompleted = false; missingCount++; }
                                 let bgStyle = doc.status ? `background-image: url('${LOGO_URL}'); background-size: ${conf.size}; background-position: ${conf.pos};` : '';
                                 let textStyle = doc.status ? `display: none;` : '';
                                 stampGrid.innerHTML += `<div class="stamp-box ${conf.class}" style="${bgStyle}"><div class="doc-name" style="${textStyle}">${doc.name}</div></div>`;
@@ -401,7 +497,25 @@
                     } else { allCompleted = false; }
                     if (allCompleted && hasDocs) { document.getElementById('successBanner').style.display = 'block'; stampGrid.classList.add('completed'); }
 
+                    // 홈 상단 미비서류/당월 필요서류 알림 배너
+                    const alertBanner = document.getElementById('alertBanner');
+                    let alertMsgs = [];
+                    if (missingCount > 0) alertMsgs.push(`⚠️ 미제출 필수서류가 ${missingCount}건 있습니다.`);
+                    if (data.monthDoc && data.monthDoc !== "없음") alertMsgs.push(`📌 당월 필요서류: ${data.monthDoc}`);
+                    if (alertMsgs.length > 0) { alertBanner.innerHTML = alertMsgs.join("<br>"); alertBanner.style.display = 'block'; }
+                    else { alertBanner.style.display = 'none'; }
+
+                    // 공지사항 렌더링 및 새 공지 자동 팝업/배지
                     renderNotices(data.notices, false);
+                    if (data.notices && data.notices.length > 0) {
+                        const newest = data.notices[0];
+                        latestNoticeKey = `${newest.date}_${newest.title}`;
+                        if (localStorage.getItem('milal_last_notice') !== latestNoticeKey) {
+                            document.getElementById('noticeBadge').style.display = 'flex';
+                            openNotice(`[새 공지] ${newest.title}`, newest.date, newest.content);
+                            localStorage.setItem('milal_last_notice', latestNoticeKey);
+                        }
+                    }
                 } else { 
                     alert("아이디 또는 비밀번호가 올바르지 않습니다."); 
                     localStorage.removeItem('milal_auto_login');
@@ -411,11 +525,15 @@
             });
     }
 
-    // 🟢 3x3 패턴 인증 로직
+    // 🟢 패턴 인증 ➔ 전담인력 서류 체크·수정 모달
     let isDrawing = false, selectedDots = [];
 
     function openPatternModal() {
         resetPattern();
+        document.getElementById('pModalTitle').innerText = "🔒 전담인력 출근 확인";
+        document.getElementById('pModalSub').innerText = "확인 패턴을 그려주세요";
+        document.getElementById('patternStep').style.display = 'block';
+        document.getElementById('staffCheckStep').style.display = 'none';
         document.getElementById('patternStatus').innerText = "점을 이어 패턴을 입력하세요";
         document.getElementById('patternStatus').style.color = "#64748b";
         document.getElementById('pattern-modal').style.display = 'flex';
@@ -432,9 +550,8 @@
         const endDraw = () => {
             if (!isDrawing) return;
             isDrawing = false;
-            if (selectedDots.length > 0) verifyPattern(selectedDots.join(''));
+            if (selectedDots.length > 0) loadPatternCheck(selectedDots.join(''));
         };
-
         wrap.addEventListener('mousedown', startDraw);
         window.addEventListener('mousemove', moveDraw);
         window.addEventListener('mouseup', endDraw);
@@ -461,51 +578,100 @@
         const wrapRect = document.getElementById('patternWrap').getBoundingClientRect();
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         if (selectedDots.length < 2) return;
-
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 5;
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
+        ctx.strokeStyle = color; ctx.lineWidth = 5; ctx.lineCap = "round"; ctx.lineJoin = "round";
         ctx.beginPath();
-
         selectedDots.forEach((num, idx) => {
             const dot = document.querySelector(`.pattern-dot[data-num="${num}"]`);
             const rect = dot.getBoundingClientRect();
             const x = rect.left - wrapRect.left + rect.width / 2;
             const y = rect.top - wrapRect.top + rect.height / 2;
-            if (idx === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
+            if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         });
         ctx.stroke();
     }
 
     function resetPattern() {
         selectedDots = [];
-        document.querySelectorAll('.pattern-dot').forEach(d => { d.classList.remove('active', 'error'); });
-        const canvas = document.getElementById('patternCanvas');
-        canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+        document.querySelectorAll('.pattern-dot').forEach(d => d.classList.remove('active', 'error'));
+        document.getElementById('patternCanvas').getContext('2d').clearRect(0, 0, 240, 240);
     }
 
-    function verifyPattern(patternStr) {
-        document.getElementById('patternStatus').innerText = "출근 기록 중...";
-        fetch(`${API_URL}?action=scan&id=${encodeURIComponent(currentUserId)}&name=${encodeURIComponent(currentUserName)}&authType=pattern&authCode=${encodeURIComponent(patternStr)}`)
+    function loadPatternCheck(patternStr) {
+        document.getElementById('patternStatus').innerText = "확인 중...";
+        fetch(`${API_URL}?action=loadScan&id=${encodeURIComponent(currentUserId)}&authType=pattern&authCode=${encodeURIComponent(patternStr)}`)
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    const missing = (data.missingDocs && data.missingDocs.length > 0) ? data.missingDocs.join(", ") : "모두 제출 완료!";
-                    closePatternModal();
-                    alert(`✓ ${data.name} 선생님 출근 기록 완료!\n\n📌 당월 필요서류: ${data.monthDoc}\n⚠️ 미제출 서류: ${missing}`);
+                    verifiedPattern = patternStr;
+                    document.getElementById('patternStep').style.display = 'none';
+                    document.getElementById('staffCheckStep').style.display = 'block';
+                    document.getElementById('pModalTitle').innerText = `📋 ${data.name} 선생님 확인`;
+                    document.getElementById('pModalSub').innerText = "서류·안내사항 확인 후 저장하세요";
+                    document.getElementById('pMonthDoc').value = data.monthDoc || "";
+                    document.getElementById('pInquiry').value = data.inquiry || "";
+
+                    const badge = document.getElementById('pTodayBadge');
+                    const pBtn = document.getElementById('pPrimaryBtn');
+                    const eBtn = document.getElementById('pExtraBtn');
+                    if (data.todayAttendance) {
+                        badge.style.display = 'block';
+                        badge.innerText = `✓ 오늘 ${data.todayAttendance} 출근 완료`;
+                        pBtn.innerText = "💾 서류·안내사항만 수정 저장";
+                        pBtn.onclick = () => savePatternCheck(false);
+                        eBtn.style.display = 'block';
+                    } else {
+                        badge.style.display = 'none';
+                        pBtn.innerText = "✓ 출근 기록 및 내용 저장";
+                        pBtn.onclick = () => savePatternCheck(true);
+                        eBtn.style.display = 'none';
+                    }
+
+                    const grid = document.getElementById('pDocGrid');
+                    grid.innerHTML = "";
+                    (data.docs || []).forEach(d => {
+                        grid.innerHTML += `<label class="doc-item"><input type="checkbox" class="p-doc-chk" ${d.status ? 'checked' : ''}><span>${d.name}</span></label>`;
+                    });
+
+                    const pWrap = document.getElementById('pPresetWrap');
+                    pWrap.innerHTML = "";
+                    (data.presets || []).forEach(txt => {
+                        const btn = document.createElement('button');
+                        btn.className = 'preset-btn'; btn.type = 'button'; btn.innerText = `+ ${txt}`;
+                        btn.onclick = () => {
+                            const now = new Date();
+                            const prefix = `[${now.getMonth() + 1}/${now.getDate()}] `;
+                            const area = document.getElementById('pInquiry');
+                            area.value = area.value.trim() ? `${area.value.trim()}\n${prefix}${txt}` : `${prefix}${txt}`;
+                        };
+                        pWrap.appendChild(btn);
+                    });
                 } else {
                     document.querySelectorAll('.pattern-dot.active').forEach(d => d.classList.add('error'));
                     drawPatternLines("#ef4444");
-                    document.getElementById('patternStatus').innerText = "❌ 패턴이 일치하지 않습니다. 다시 시도하세요.";
+                    document.getElementById('patternStatus').innerText = "❌ 패턴이 일치하지 않습니다.";
                     document.getElementById('patternStatus').style.color = "#ef4444";
                     setTimeout(resetPattern, 800);
                 }
-            }).catch(() => {
-                alert("통신 오류가 발생했습니다.");
-                resetPattern();
-            });
+            }).catch(() => { alert("통신 오류가 발생했습니다."); resetPattern(); });
+    }
+
+    function savePatternCheck(recordAttendance) {
+        const chks = Array.from(document.querySelectorAll('.p-doc-chk')).map(c => c.checked ? "1" : "0").join(",");
+        const monthDoc = document.getElementById('pMonthDoc').value.trim();
+        const inquiry = document.getElementById('pInquiry').value.trim();
+
+        document.getElementById('global-loader').style.display = 'flex';
+        const url = `${API_URL}?action=saveScan&id=${encodeURIComponent(currentUserId)}&authType=pattern&authCode=${encodeURIComponent(verifiedPattern)}&docs=${chks}&monthDoc=${encodeURIComponent(monthDoc)}&inquiry=${encodeURIComponent(inquiry)}&recordAttendance=${recordAttendance}`;
+        fetch(url)
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('global-loader').style.display = 'none';
+                if (data.success) {
+                    alert(data.recorded ? `✓ 출근 기록(${data.time}) 및 내용이 저장되었습니다!` : "✓ 서류 및 안내사항이 수정 저장되었습니다!");
+                    closePatternModal();
+                    loginProcess(true); // 퍼즐 및 배너 최신 상태로 즉시 갱신
+                } else { alert("저장 중 오류가 발생했습니다."); }
+            }).catch(() => { document.getElementById('global-loader').style.display = 'none'; alert("통신 오류가 발생했습니다."); });
     }
 
     function updateAdminRate() {
