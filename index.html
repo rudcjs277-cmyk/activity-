@@ -372,9 +372,9 @@
 </div>
 
 <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbx-AsSCj0r_vVH2W3zs0HDq_s1LUaZzyb_7EXEZNZ2mdy9PTM70BjhmQfV-2-lHHFqZIw/exec";
-    const GITHUB_URL = "https://rudcjs277-cmyk.github.io/activity-"; 
-    const LOGO_URL = "https://i.postimg.cc/Pq53xkMH/mil-aljang-aeinhwaldongjiwonsenteo-gibon-color.png"; 
+    const API_URL = "";
+    const GITHUB_URL = ""; 
+    const LOGO_URL = ""; 
 
     let userPdfLinks = {}, userWeeklyHours = [], userDocs = [], latestNoticeKey = "";
     let currentUserId = "", currentUserName = "", verifiedPattern = "";
@@ -473,7 +473,6 @@
             <image href="${LOGO_URL}" x="15" y="15" width="370" height="170" preserveAspectRatio="xMidYMid meet" clip-path="url(#clip-p-${i})"/>
             <path class="piece-border" d="${pathD}" fill="none" stroke="rgba(22,163,74,0.25)" stroke-width="1.5"/>
         </g>`;
-}
             } else {
                 const label = doc.name.length > 7 ? doc.name.substring(0, 7) + "…" : doc.name;
                 piecesHtml += `
