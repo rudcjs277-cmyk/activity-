@@ -466,12 +466,14 @@
 
             defsHtml += `<clipPath id="clip-p-${i}"><path d="${pathD}"/></clipPath>`;
 
-            if (doc.status) {
-                piecesHtml += `
-                    <g class="jigsaw-piece pop-in" style="animation-delay:${i * 0.08}s;">
-                        <image href="${LOGO_URL}" x="0" y="0" width="400" height="200" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-p-${i})"/>
-                        <path class="piece-border" d="${pathD}" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6"/>
-                    </g>`;
+         if (doc.status) {
+    piecesHtml += `
+        <g class="jigsaw-piece pop-in" style="animation-delay:${i * 0.08}s;">
+            <rect x="0" y="0" width="400" height="200" fill="#ffffff" clip-path="url(#clip-p-${i})"/>
+            <image href="${LOGO_URL}" x="15" y="15" width="370" height="170" preserveAspectRatio="xMidYMid meet" clip-path="url(#clip-p-${i})"/>
+            <path class="piece-border" d="${pathD}" fill="none" stroke="rgba(22,163,74,0.25)" stroke-width="1.5"/>
+        </g>`;
+}
             } else {
                 const label = doc.name.length > 7 ? doc.name.substring(0, 7) + "…" : doc.name;
                 piecesHtml += `
